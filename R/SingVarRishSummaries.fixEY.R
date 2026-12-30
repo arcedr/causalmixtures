@@ -10,18 +10,18 @@
 #' @param sel selects which iterations of the MCMC sampler to use for inference
 #' @param z.names column names of the selected columns of Z in which.z
 #' @param method method for obtaining posterior summaries at a vector of new points. Options are"approx" and "exact"; defaults to "approx", which is faster particularly for large datasets
-#' @param ...
+#' @param ... currently not used
 #' @return a list of data frames containing the (posterior mean) estimate and posterior standard deviation of the  predictor risk measures, for each of the comparisons specified
 #'
 #' @export
 #' @details
-#' For guided examples, go to https://zc2326.github.io/causalbkmr/articles/BKMRCMA_Effectof_singleZ.html
+#' For guided examples, go to https://arcedr.github.io/causalmixtures/articles/BKMRCMA_Effectof_singleZ.html
 #'
 #'
 SingVarRiskSummaries.fixEY <- function(list.fit.y.TE, which.z = 1:length(z.names),
                                        qs.diff = c(0.25, 0.75), q.fixed = c(0.25, 0.50, 0.75),
                                        q.alwaysfixed = NULL, EY.alwaysfixed.name = NULL,
-                                       sel = NULL, z.names = colnames(BKMRfits[[1]]$Z), method="approx",...) {
+                                       sel = NULL, z.names = colnames(list.fit.y.TE[[1]]$Z), method="approx",...) {
 
   index.alwaysfixed <- which(colnames(list.fit.y.TE[[1]]$Z)   %in% EY.alwaysfixed.name )
   toreturn <- vector("list",  length(q.alwaysfixed))
@@ -30,7 +30,7 @@ SingVarRiskSummaries.fixEY <- function(list.fit.y.TE, which.z = 1:length(z.names
     q.alwaysfixed_r <- q.alwaysfixed[r]
     toreturn[[r]] <- SingVarRiskSummaries.MI(BKMRfits=list.fit.y.TE,which.z =which.z,  qs.diff = qs.diff,
                                              q.fixed = q.fixed, q.alwaysfixed = q.alwaysfixed_r,
-                                             index.alwaysfixed = index.alwaysfixed, sel = sel, method="approx")
+                                             index.alwaysfixed = index.alwaysfixed, sel = sel, method = method)
   }
   toreturn
 }

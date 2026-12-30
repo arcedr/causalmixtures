@@ -16,10 +16,10 @@
 #'
 #' @export
 #' @details
-#' For guided examples, go to https://zc2326.github.io/causalbkmr/articles/MI_BKMR.html
+#' For guided examples, go to https://arcedr.github.io/causalmixtures/articles/MI_BKMR.html
 #' @examples
 #' \dontrun{
-#' library(causalbkmr)
+#' library(causalmixtures)
 #' data(BKMRfits10)
 #' singvarrisk.MI.fixed <- SingVarRiskSummaries.MI(BKMRfits = BKMRfits10, which.z=c(1,3,4),
 #' qs.diff = c(0.25, 0.75),  q.fixed = c(0.25, 0.50, 0.75),
@@ -41,18 +41,19 @@ SingVarRiskSummaries.MI <- function(BKMRfits, which.z = 1:ncol(BKMRfits[[1]]$Z),
   if(is.null(z.names)) z.names <- paste0("z", 1:ncol(BKMRfits[[1]]$Z))
   Z.MI <- Z.complete.MI(BKMRfits)
 
-  df <- dplyr::data_frame()
+  df <- tibble::tibble()
   for(i in seq_along(q.fixed)) {
     for(j in seq_along(which.z)) {
       risk <- VarRiskSummary.MI(whichz = which.z[j], BKMRfits=BKMRfits, Z.MI=Z.MI, qs.diff = qs.diff, q.fixed = q.fixed[i], q.alwaysfixed = q.alwaysfixed, index.alwaysfixed = index.alwaysfixed, sel = sel, method = method, ...)
-      df0 <- dplyr::data_frame(q.fixed = q.fixed[i], variable = z.names[which.z[j]], est = risk["est"], sd = risk["sd"])
+      df0 <- tibble::tibble(q.fixed = q.fixed[i], variable = z.names[which.z[j]], est = risk["est"], sd = risk["sd"])
       df <- dplyr::bind_rows(df, df0)
     }
 
     end.time <- proc.time()["elapsed"]
     print(paste(i,"out of", length(q.fixed), "complete: ", round((end.time - start.time)/60, digits=2), "min run time" ))
   }
-  df <- dplyr::mutate_(df, variable = ~factor(variable, levels = z.names[which.z]), q.fixed = ~as.factor(q.fixed))
+  df$variable <- factor(df$variable, levels = z.names[which.z])
+  df$q.fixed <- as.factor(df$q.fixed)
   attr(df, "qs.diff") <- qs.diff
   df
 }

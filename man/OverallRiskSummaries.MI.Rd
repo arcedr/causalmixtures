@@ -36,10 +36,11 @@ a data frame containing the (posterior mean) estimate and posterior standard dev
 Compare estimated h function when all predictors are at a particular quantile to when all are at a second fixed quantile
 }
 \details{
-For guided examples, go to https://zc2326.github.io/causalbkmr/articles/MI_BKMR.html
+For guided examples, go to https://arcedr.github.io/causalmixtures/articles/MI_BKMR.html
 }
 \examples{
-library(causalbkmr)
+library(causalmixtures)
+library(ggplot2)
 data("BKMRfits10")
 sel.MI <- seq(5001,10000, by = 5)
 

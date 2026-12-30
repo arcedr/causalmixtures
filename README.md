@@ -17,7 +17,7 @@ We welcome your feedback and questions (email <ad3531@cumc.columbia.edu>)!
 You can install the latest version of `causalmixtures` via:
 
 ``` r
-devtools::install_github("arcedr/causalmixtures")
+devtools::install_github("arcedr/causalmixtures", dependencies = TRUE)
 ```
 
 Load `causalmixtures`:

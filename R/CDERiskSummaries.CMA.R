@@ -17,7 +17,7 @@
 #' @return a data frame containing the (posterior mean) estimate and posterior standard deviation of the CDE risk measures
 #' @details
 #' For guided examples, go to
-#' https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+#' https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 #'
 #' @examples
 #'
@@ -50,7 +50,7 @@ CDERiskSummaries.CMA <- function(fit.y,
     a <- apply(Z, 2, quantile, quant)
     preds = CDE.bkmr(a, astar, e.y, m.value, m.quant, fit.y, alpha, sel, seed)
     if (is.null(m.quant)){newm = m.value} else(newm = m.quant)
-    df0 <-dplyr::data_frame(quantile = quant,
+    df0 <-tibble::tibble(quantile = quant,
                             m = newm,
                             est = preds$est[,"mean"],
                             sd = preds$est[,"sd"])

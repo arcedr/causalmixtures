@@ -49,7 +49,7 @@ Compare estimated Controlled Direct Effect when all predictors are at a particul
 }
 \details{
 For guided examples, go to
-https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 }
 \examples{
 

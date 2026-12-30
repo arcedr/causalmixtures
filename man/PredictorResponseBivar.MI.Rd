@@ -48,11 +48,11 @@ a long data frame with the name of the first predictor, the name of the second p
 Predict the exposure-response function at a new grid of points for MI BKMR
 }
 \details{
-For guided examples, go to https://zc2326.github.io/causalbkmr/articles/MI_BKMR.html
+For guided examples, go to https://arcedr.github.io/causalmixtures/articles/MI_BKMR.html
 }
 \examples{
 \dontrun{
-library(causalbkmr)
+library(causalmixtures)
 data(BKMRfits10)
 bivar.MI <- PredictorResponseBivar.MI(BKMRfits = BKMRfits10,
 min.plot.dist = 1, sel=seq(5001,10000,by=500),

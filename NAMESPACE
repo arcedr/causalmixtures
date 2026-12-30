@@ -30,13 +30,20 @@ export(mediation.bkmr)
 export(mediation.bkmr.MI)
 export(postresults)
 importFrom(SimDesign,rmvnorm)
-importFrom(bkmr,ComputePostmeanHnew)
-importFrom(bkmr,ExtractEsts)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,select)
+importFrom(bkmr,
+  ComputePostmeanHnew,
+  ExtractEsts
+)
+importFrom(dplyr,
+  "%>%",
+  select
+)
 importFrom(fields,rdist)
 importFrom(magrittr,"%<>%")
-importFrom(stats,plogis)
-importFrom(stats,quantile)
-importFrom(stats,rnorm)
-importFrom(stats,var)
+importFrom(stats,
+  plogis,
+  quantile,
+  rbinom,
+  rnorm,
+  var
+)

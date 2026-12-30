@@ -10,3 +10,4 @@
 ^\.github$
 ^doc$
 ^Meta$
+^vignettes/.*_cache$

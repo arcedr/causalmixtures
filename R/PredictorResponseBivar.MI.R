@@ -15,10 +15,10 @@
 #' @return a long data frame with the name of the first predictor, the name of the second predictor, the value of the first predictor, the value of the second predictor, the posterior mean estimate, and the posterior standard deviation of the estimated exposure response function
 #'
 #' @details
-#' For guided examples, go to https://zc2326.github.io/causalbkmr/articles/MI_BKMR.html
+#' For guided examples, go to https://arcedr.github.io/causalmixtures/articles/MI_BKMR.html
 #' @examples
 #' \dontrun{
-#' library(causalbkmr)
+#' library(causalmixtures)
 #' data(BKMRfits10)
 #' bivar.MI <- PredictorResponseBivar.MI(BKMRfits = BKMRfits10,
 #' min.plot.dist = 1, sel=seq(5001,10000,by=500),
@@ -56,7 +56,7 @@ PredictorResponseBivar.MI <- function(BKMRfits, z.pairs = NULL, method = "approx
 
     temp <- PredictorResponseBivar.singfit.MI(fit=fit, z.pairs = z.pairs, method = method, ngrid = ngrid, q.fixed = q.fixed, sel = sel, min.plot.dist = min.plot.dist, center = center, z.names = z.names, verbose = TRUE, Z.MI=Z.MI,k=k,K=K, ...)
 
-    est.matrix[,k] <- temp %>% select(est) %>% unlist(use.names=FALSE)
+    est.matrix[,k] <- temp[["est"]]
 
     end.time <- proc.time()["elapsed"]
     message(paste("MI fit", k, "out of", K, "complete: ", round((end.time - start.time)/60, digits=2), "min run time" ))
@@ -92,7 +92,7 @@ PredictorResponseBivar.singfit.MI <- function(fit, y = NULL, Z = NULL, X = NULL,
     z.pairs <- z.pairs[z.pairs$z1 < z.pairs$z2, ]
   }
 
-  df <- dplyr::data_frame()
+  df <- tibble::tibble()
   for(i in 1:nrow(z.pairs)) {
     compute <- TRUE
     whichz1 <- z.pairs[i, 1] %>% unlist %>% unname
@@ -103,7 +103,7 @@ PredictorResponseBivar.singfit.MI <- function(fit, y = NULL, Z = NULL, X = NULL,
     names.pair <- c(z.name1, z.name2)
     if(nrow(df) > 0) { ## determine whether the current pair of variables has already been done
       completed.pairs <- df %>%
-        dplyr::select_('variable1', 'variable2') %>%
+        dplyr::select(dplyr::all_of(c('variable1', 'variable2'))) %>%
         dplyr::distinct() %>%
         dplyr::transmute(z.pair = paste('variable1', 'variable2', sep = ":")) %>%
         unlist %>% unname
@@ -116,7 +116,7 @@ PredictorResponseBivar.singfit.MI <- function(fit, y = NULL, Z = NULL, X = NULL,
       df0$variable1 <- z.name1
       df0$variable2 <- z.name2
       df0 %<>%
-        dplyr::select_(~variable1, ~variable2, ~z1, ~z2, ~est, ~se)
+        dplyr::select(dplyr::all_of(c("variable1", "variable2", "z1", "z2", "est", "se")))
       df <- dplyr::bind_rows(df, df0)
     }
   }
