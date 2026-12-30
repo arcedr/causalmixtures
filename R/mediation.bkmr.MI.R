@@ -20,13 +20,17 @@
 #' @return A list contaning the sample prediction for TE, NDE, NIE and their summary statistics
 #'
 #' @details
+#' The effects are computed within each imputed dataset (one fit per imputation,
+#' all run for the same number of MCMC iterations) and the posterior samples are
+#' stacked across imputations before summarizing.
+#'
 #' For guided examples, go to
-#' https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+#' https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 #'
 #'
 #' @examples
 #' \dontrun{
-#' library(causalbkmr)
+#' library(causalmixtures)
 #' dat <-  cma_sampledata(N=300, L=3, P=3, scenario=1, seed=7)
 #'
 #' A <- cbind(dat$z1, dat$z2, dat$z3)
@@ -88,16 +92,19 @@ mediation.bkmr.MI <- function(a, astar, e.m = NULL, e.y, BKMRfits.m=NULL, BKMRfi
       effects = c("TE", "CDE", "NDE", "NIE")
     }
     if ("TE" %in% effects){
-      if (is.null(fit.y.TE)){
-        stop("Must specify 'fit.y.TE'")
+      if (is.null(BKMRfits.y.TE)){
+        stop("Must specify 'BKMRfits.y.TE'")
       }
       if (is.null(X.predict.Y)){
         stop("Must specify 'X.predict.Y'")
       }
     }
     if (sum(c("NIE", "NDE") %in% effects)){
-      if (is.null(fit.y.TE) | is.null(fit.m) | is.null(fit.y)){
-        stop("Must specify all three fits: 'fit.y.TE', 'fit.y', 'fit.m'")
+      if (is.null(BKMRfits.y.TE) | is.null(BKMRfits.m) | is.null(BKMRfits.y)){
+        stop("Must specify all three lists of fits: 'BKMRfits.y.TE', 'BKMRfits.y', 'BKMRfits.m'")
+      }
+      if (length(unique(c(length(BKMRfits.y.TE), length(BKMRfits.y), length(BKMRfits.m)))) != 1){
+        stop("'BKMRfits.y.TE', 'BKMRfits.y' and 'BKMRfits.m' must contain the same number of imputed fits")
       }
       if (is.null(X.predict.Y)){
         stop("Must specify 'X.predict.Y'")
@@ -107,8 +114,8 @@ mediation.bkmr.MI <- function(a, astar, e.m = NULL, e.y, BKMRfits.m=NULL, BKMRfi
       }
     }
     if ("CDE" %in% effects){
-      if (is.null(fit.y)){
-        stop("Must specify 'fit.y'")
+      if (is.null(BKMRfits.y)){
+        stop("Must specify 'BKMRfits.y'")
       }
       # if (is.null(m.value) & is.null(m.quant)){
       #   stop("Must specify either 'm.value' or 'm.quant'")
@@ -119,7 +126,9 @@ mediation.bkmr.MI <- function(a, astar, e.m = NULL, e.y, BKMRfits.m=NULL, BKMRfi
     }
 
     # start code
-    TE = NULL; CDE = NULL; NDE = NULL; NIE = NULL;
+    # Effects are computed within each imputed dataset and the posterior samples
+    # are stacked across imputations before summarizing.
+    TE.samp = NULL; NDE.samp = NULL; NIE.samp = NULL;
     toreturn <- list()
     effects.temp = effects
     if ("CDE" %in% effects){
@@ -127,34 +136,39 @@ mediation.bkmr.MI <- function(a, astar, e.m = NULL, e.y, BKMRfits.m=NULL, BKMRfi
     }
     toreturn$est <- matrix(NA, nrow=length(effects.temp), ncol=5, dimnames=list(effects.temp, c("mean","median","lower","upper","sd")))
 
-    if ("TE" %in% effects){
-      TE <- TE.bkmr(a=a, astar=astar, e.y=e.y, fit.y.TE=fit.y.TE, X.predict.Y=X.predict.Y, alpha=alpha, sel=sel, seed=seed)
-      toreturn$TE.samp <- TE$TE.samp
-      toreturn$est["TE",] <- postresults(TE$TE.samp, alpha=alpha) [c("mean","median","lower","upper","sd")]
+    if (sum(c("TE", "NIE", "NDE") %in% effects)){
+      n.imp <- length(BKMRfits.y.TE)
+      for (k in seq_len(n.imp)){
+        if (n.imp > 1) print(paste("Imputed dataset", k, "out of", n.imp))
+        seed.k <- seed + k - 1
+        TE <- TE.bkmr(a=a, astar=astar, e.y=e.y, fit.y.TE=BKMRfits.y.TE[[k]], X.predict.Y=X.predict.Y, alpha=alpha, sel=sel, seed=seed.k)
+        TE.samp <- c(TE.samp, TE$TE.samp)
+
+        if (sum(c("NIE", "NDE") %in% effects)){
+          Ya     <- TE$Ya.samp
+          Yastar <- TE$Yastar.samp
+
+          YaMastar <- YaMastar.SamplePred(a=a, astar=astar, e.m = e.m, e.y = e.y, fit.m=BKMRfits.m[[k]], fit.y=BKMRfits.y[[k]],
+                                          X.predict.M=X.predict.M, X.predict.Y=X.predict.Y, sel=sel, seed=seed.k, K=K)
+          NDE.samp <- c(NDE.samp, YaMastar - Yastar)
+          NIE.samp <- c(NIE.samp, Ya - YaMastar)
+        }
+      }
     }
-    if (sum(c("NIE", "NDE") %in% effects)){
-      if (is.null(TE)){
-        TE <- TE.bkmr(a=a, astar=astar, e.y=e.y, fit.y.TE=fit.y.TE, X.predict.Y=X.predict.Y, alpha=alpha, sel=sel, seed=seed)
-      }
-
-      Ya     <- TE$Ya.samp
-      Yastar <- TE$Yastar.samp
-
-      YaMastar <- YaMastar.SamplePred(a=a, astar=astar, e.m = e.m, e.y = e.y, fit.m=fit.m, fit.y=fit.y,
-                                      X.predict.M=X.predict.M, X.predict.Y=X.predict.Y, sel=sel, seed=seed, K=K)
-      if ("NDE" %in% effects){
-        NDE <- YaMastar - Yastar
-        toreturn$NDE.samp <- NDE
-        toreturn$est["NDE",] <- postresults(NDE, alpha=alpha) [c("mean","median","lower","upper","sd")]
-      }
-      if ("NIE" %in% effects){
-        NIE <- Ya - YaMastar
-        toreturn$NIE.samp <- NIE
-        toreturn$est["NIE",] <- postresults(NIE, alpha=alpha) [c("mean","median","lower","upper","sd")]
-      }
+    if ("TE" %in% effects){
+      toreturn$TE.samp <- TE.samp
+      toreturn$est["TE",] <- postresults(TE.samp, alpha=alpha) [c("mean","median","lower","upper","sd")]
+    }
+    if ("NDE" %in% effects){
+      toreturn$NDE.samp <- NDE.samp
+      toreturn$est["NDE",] <- postresults(NDE.samp, alpha=alpha) [c("mean","median","lower","upper","sd")]
+    }
+    if ("NIE" %in% effects){
+      toreturn$NIE.samp <- NIE.samp
+      toreturn$est["NIE",] <- postresults(NIE.samp, alpha=alpha) [c("mean","median","lower","upper","sd")]
     }
     if ("CDE" %in% effects){
-      CDE <- CDE.bkmr(a, astar, e.y, m.value=m.value, m.quant=m.quant, fit.y, alpha, sel, seed)
+      CDE <- CDE.bkmr.MI(a, astar, e.y, m.value=m.value, m.quant=m.quant, BKMRfits.Y=BKMRfits.y, alpha=alpha, sel=sel, seed=seed)
       toreturn$est = rbind(toreturn$est, CDE$est)
       toreturn = append(toreturn, CDE[2:length(CDE)])
     }

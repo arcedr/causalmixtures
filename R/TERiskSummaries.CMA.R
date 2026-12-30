@@ -18,11 +18,11 @@
 #'
 #' @details
 #' For guided examples, go to
-#' https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+#' https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 #'
 #' @examples
 #' \dontrun{
-#' library(causalbkmr)
+#' library(causalmixtures)
 #' riskSummary10 = TERiskSummaries.CMA(fit.TE = fit.y.TE, e.y=e.y10, e.y.name = "E.Y", sel=sel)
 #'
 #' ggplot(riskSummary10,

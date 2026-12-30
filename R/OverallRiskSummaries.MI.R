@@ -15,7 +15,8 @@
 #'
 #'
 #' @examples
-#' library(causalbkmr)
+#' library(causalmixtures)
+#' library(ggplot2)
 #' data("BKMRfits10")
 #' sel.MI <- seq(5001,10000, by = 5)
 #'
@@ -25,7 +26,7 @@
 #'   geom_pointrange()+ ggtitle("") + scale_y_continuous(name="estimate")
 #'
 #' @details
-#' For guided examples, go to https://zc2326.github.io/causalbkmr/articles/MI_BKMR.html
+#' For guided examples, go to https://arcedr.github.io/causalmixtures/articles/MI_BKMR.html
 #' @export
 OverallRiskSummaries.MI <- function(BKMRfits, qs = seq(0.25, 0.75, by = 0.05), q.fixed = 0.5, q.alwaysfixed = NULL, index.alwaysfixed = NULL, sel = NULL, method = "approx") {
 
@@ -80,7 +81,7 @@ OverallRiskSummaries.MI <- function(BKMRfits, qs = seq(0.25, 0.75, by = 0.05), q
     }
   } else if(method=="approx") {
     print("approx method")
-    preds.fun <- function(znew) causalbkmr::ComputePostmeanHnew.approx(fit = fit, y = y, Z = Z, X = X, Znew = znew, sel = sel)
+    preds.fun <- function(znew) ComputePostmeanHnew.approx(fit = fit, y = y, Z = Z, X = X, Znew = znew, sel = sel)
 
     for(i in 1:length(qs)){
       quant <- qs[i]

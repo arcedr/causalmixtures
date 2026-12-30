@@ -36,5 +36,5 @@ a list of data frame containing the (posterior mean) estimate and posterior stan
 Calculate overall risk summaries when fixing multiple effect modifiers at certain levels
 }
 \details{
-For guided examples, go to https://zc2326.github.io/causalbkmr/articles/BKMRCMA_Effectof_singleZ.html
+For guided examples, go to https://arcedr.github.io/causalmixtures/articles/BKMRCMA_Effectof_singleZ.html
 }

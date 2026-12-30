@@ -57,5 +57,5 @@ Compute summaries of the risks associated with a change in a single variable in 
 }
 \details{
 For guided examples, go to
-https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 }

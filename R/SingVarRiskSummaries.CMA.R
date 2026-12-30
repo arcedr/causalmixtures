@@ -20,11 +20,11 @@
 #'
 #' @details
 #' For guided examples, go to
-#' https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+#' https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 #'
 #' @examples
 #' \dontrun{
-#' library(causalbkmr)
+#' library(causalmixtures)
 #' dat <-  cma_sampledata(N=300, L=3, P=3, scenario=1, seed=7)
 #'
 #' A <- cbind(dat$z1, dat$z2, dat$z3)
@@ -89,7 +89,7 @@ SingVarRiskSummaries.CMA <-function(BKMRfits,
   }
 
 
-  df <- dplyr::data_frame()
+  df <- tibble::tibble()
   for(i in seq_along(q.fixed)) {
     for(j in seq_along(which.z)) {
       risk = VarRiskSummary.CMA(whichz = which.z[j],
@@ -97,7 +97,7 @@ SingVarRiskSummaries.CMA <-function(BKMRfits,
                                 e.y = e.y, e.y.names = e.y.names,
                                 qs.diff = qs.diff, q.fixed = q.fixed[i],
                                 alpha = alpha, sel = sel, seed = seed)
-      df0 <- dplyr::data_frame(q.fixed = q.fixed[i],
+      df0 <- tibble::tibble(q.fixed = q.fixed[i],
                                variable = z.names[which.z[j]],
                                est = risk["est"],
                                sd = risk["sd"])
@@ -107,8 +107,8 @@ SingVarRiskSummaries.CMA <-function(BKMRfits,
     }
   }
 
-  df <- dplyr::mutate_(df, variable = ~factor(variable,levels = z.names[which.z]),
-                       q.fixed = ~as.factor(q.fixed))
+  df$variable <- factor(df$variable, levels = z.names[which.z])
+  df$q.fixed <- as.factor(df$q.fixed)
   attr(df, "qs.diff") <- qs.diff
   return(df)
 }

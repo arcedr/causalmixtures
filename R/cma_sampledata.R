@@ -17,7 +17,7 @@
 #' head(dat$data, n = 3L)
 #' @export
 #'
-#' @importFrom stats quantile plogis rnorm
+#' @importFrom stats quantile plogis rnorm rbinom
 #' @importFrom SimDesign rmvnorm
 #'
 cma_sampledata <- function(N, L, P, scenario, seed) {
@@ -55,8 +55,8 @@ cma_sampledata <- function(N, L, P, scenario, seed) {
     dat$y    <- with(dat, hY + epsY)
 
   }else if(scenario==2){
-    hfunM <- function(z, ind1 = 1, ind2 = 2, ind3 = 4) rbinom(n = 1, size = 1, p = plogis(z[ind1], 0, 0.2) )
-    hfunY <- function(z, ind1 = 1, ind2 = 4, ind3 = 5) rbinom(n = 1, size = 1, p = plogis(1/6*((z[ind1]+3) + (z[ind3]+3) + 1/3*(z[ind1]+3)*(z[ind2]+3)), 2, 0.2))
+    hfunM <- function(z, ind1 = 1, ind2 = 2, ind3 = 4) rbinom(n = 1, size = 1, prob = plogis(z[ind1], 0, 0.2) )
+    hfunY <- function(z, ind1 = 1, ind2 = 4, ind3 = 5) rbinom(n = 1, size = 1, prob = plogis(1/6*((z[ind1]+3) + (z[ind3]+3) + 1/3*(z[ind1]+3)*(z[ind2]+3)), 2, 0.2))
 
     dat$hM   <- apply(cbind(dat$Z, dat$X), 1, hfunM)
     dat$M    <- with(dat, hM)
@@ -65,7 +65,7 @@ cma_sampledata <- function(N, L, P, scenario, seed) {
     dat$y    <- with(dat, hY)
 
   }else if(scenario==3){
-    hfunM <- function(z, ind1 = 1, ind2 = 2, ind3 = 4) rbinom(n = 1, size = 1, p = plogis(z[ind1], 0, 0.2) )
+    hfunM <- function(z, ind1 = 1, ind2 = 2, ind3 = 4) rbinom(n = 1, size = 1, prob = plogis(z[ind1], 0, 0.2) )
     hfunY <- function(z, ind1 = 1, ind2 = 4, ind3 = 5) 1/4*((z[ind1]+3) + (z[ind3]+3) + 1/3*(z[ind1]+3)*(z[ind2]+3)-12)
 #    sig.trueM <- 0.1925/signoiseM
     sig.trueY <- 0.2405/signoiseY
@@ -82,7 +82,7 @@ cma_sampledata <- function(N, L, P, scenario, seed) {
 
   }else if(scenario==4){
     hfunM <- function(z, ind1 = 1, ind2 = 2, ind3 = 4) 1/4*z[ind1] + 1/4*z[ind3] + 1/4*z[ind1]*z[ind2]
-    hfunY <- function(z, ind1 = 1, ind2 = 4, ind3 = 6) rbinom(n = 1, size = 1, p = plogis(1/6*((z[ind1]+3) + (z[ind3]+3) + 1/3*(z[ind1]+3)*(z[ind3]+3)), 2, 0.2))
+    hfunY <- function(z, ind1 = 1, ind2 = 4, ind3 = 6) rbinom(n = 1, size = 1, prob = plogis(1/6*((z[ind1]+3) + (z[ind3]+3) + 1/3*(z[ind1]+3)*(z[ind3]+3)), 2, 0.2))
 
 
     sig.trueM <- 0.4095/signoiseM
@@ -99,7 +99,7 @@ cma_sampledata <- function(N, L, P, scenario, seed) {
   }else if(scenario==5){
     hfunM <- function(z, ind1 = 1, ind2 = 2, ind3 = 4) 1/4*z[ind1] + 1/4*z[ind3] + 1/4*z[ind1]*z[ind2]
     hfunY <- function(z, ind1 = 1, ind2 = 2, ind3 = 4, ind4 = 5, ind5 = 6) rbinom(n = 1, size = 1,
-                        p = plogis(1/3*((z[ind1]+3) + (z[ind2]+3) + 1/3*z[ind3] + 1/2*(z[ind1]+3)*(z[ind4]+3) +  1*(z[ind2]+3)*(z[ind5]+3)), 2, 0.2))
+                        prob = plogis(1/3*((z[ind1]+3) + (z[ind2]+3) + 1/3*z[ind3] + 1/2*(z[ind1]+3)*(z[ind4]+3) +  1*(z[ind2]+3)*(z[ind5]+3)), 2, 0.2))
 
 
     sig.trueM <- 0.4095/signoiseM

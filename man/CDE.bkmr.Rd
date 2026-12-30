@@ -43,11 +43,11 @@ Estimate controlled direct effect for BKMR
 }
 \details{
 For guided examples, go to
-https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 }
 \examples{
 \dontrun{
-library(causalbkmr)
+library(causalmixtures)
 dat <-  cma_sampledata(N=300, L=3, P=3, scenario=1, seed=7)
 
 A <- cbind(dat$z1, dat$z2, dat$z3)

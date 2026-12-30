@@ -16,10 +16,10 @@
 #' @return a long data frame with the predictor name, predictor value, posterior mean estimate, and posterior standard deviation
 #'
 #' @details
-#' For guided examples, go to https://zc2326.github.io/causalbkmr/articles/MI_BKMR.html
+#' For guided examples, go to https://arcedr.github.io/causalmixtures/articles/MI_BKMR.html
 #' @examples
 #' \dontrun{
-#' library(causalbkmr)
+#' library(causalmixtures)
 #' data(BKMRfits10)
 #' univar.MI <- PredictorResponseUnivar.MI(BKMRfits10, ngrid = 50, q.fixed = 0.5, sel = sel.MI, method="approx")
 #' ggplot(univar.MI, aes(z, est, ymin = est - 1.96*se, ymax = est + 1.96*se)) +
@@ -34,11 +34,11 @@ PredictorResponseUnivar.MI <- function(BKMRfits, which.z = 1:ncol(BKMRfits[[1]]$
   Z.MI <- Z.complete.MI(BKMRfits)
   z.names <- colnames(Z.MI)
 
-  df <- dplyr::data_frame()
+  df <- tibble::tibble()
   for(i in which.z) {
     res <- PredictorResponseUnivarVar.MI(whichz = i, BKMRfits = BKMRfits, Z.MI = Z.MI, ngrid = ngrid, q.fixed = q.fixed, sel = sel, min.plot.dist = min.plot.dist, center = center, method = method, ...)
     df0 <- dplyr::mutate(res, variable = z.names[i]) %>%
-      dplyr::select_(~variable, ~z, ~est, ~se)
+      dplyr::select(dplyr::all_of(c("variable", "z", "est", "se")))
     df <- dplyr::bind_rows(df, df0)
 
     end.time <- proc.time()["elapsed"]
@@ -127,6 +127,6 @@ PredictorResponseUnivarVar.MI <- function(whichz = 1, BKMRfits, Z.MI, ngrid = 50
     se.plot[mindists > min.plot.dist] <- NA
   }
 
-  res <- dplyr::data_frame(z = z1, est = preds.plot, se = se.plot)
+  res <- tibble::tibble(z = z1, est = preds.plot, se = se.plot)
 }
 

@@ -42,6 +42,10 @@ Controlled direct effect for BKMR
 Estimate controlled direct effect for BKMR-CMA-MI
 }
 \details{
+The effects are computed within each imputed dataset (one fit per imputation,
+all run for the same number of MCMC iterations) and the posterior samples are
+stacked across imputations before summarizing.
+
 For guided examples, go to
-https://zc2326.github.io/causalbkmr/articles/BKMRCMA_QuickStart.html
+https://arcedr.github.io/causalmixtures/articles/BKMRCMA_QuickStart.html
 }

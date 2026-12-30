@@ -12,7 +12,7 @@
 #' @return a list of data frame containing the (posterior mean) estimate and posterior standard deviation of the overall risk measures, for each of the comparisons specified
 #'
 #' @details
-#' For guided examples, go to https://zc2326.github.io/causalbkmr/articles/BKMRCMA_Effectof_singleZ.html
+#' For guided examples, go to https://arcedr.github.io/causalmixtures/articles/BKMRCMA_Effectof_singleZ.html
 #' @export
 #'
 OverallRiskSummaries.fixEY <- function(list.fit.y.TE, qs = seq(0.25, 0.75, by = 0.05), q.fixed = 0.5,
