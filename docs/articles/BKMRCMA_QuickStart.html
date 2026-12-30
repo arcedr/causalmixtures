@@ -50,7 +50,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li>
       <a href="../articles/BKMRCMA_method_overview.html">Overview of Methodology</a>
     </li>
@@ -77,7 +77,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li>
       <a href="../articles/BKMRMI_method_overview.html">Overview of Methodology</a>
     </li>
@@ -118,7 +118,7 @@
       <h1 data-toc-skip>BKMRCMA Quick Start Example</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/zc2326/causalbkmr/blob/HEAD/vignettes/BKMRCMA_QuickStart.Rmd" class="external-link"><code>vignettes/BKMRCMA_QuickStart.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/arcedr/causalmixtures/blob/HEAD/vignettes/BKMRCMA_QuickStart.Rmd" class="external-link"><code>vignettes/BKMRCMA_QuickStart.Rmd</code></a></small>
       <div class="hidden name"><code>BKMRCMA_QuickStart.Rmd</code></div>
 
     </div>
@@ -127,8 +127,7 @@
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/jenfb/bkmr" class="external-link">bkmr</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dsy109/mixtools" class="external-link">mixtools</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/zc2326/causalbkmr" class="external-link">causalmixtures</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/arcedr/causalmixtures" class="external-link">causalmixtures</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rpkgs.datanovia.com/ggpubr/" class="external-link">ggpubr</a></span><span class="op">)</span></span></code></pre></div>
 <p>In this scenario, we have a continuous mediator
@@ -256,7 +255,7 @@ percentile:</p>
 <span><span class="va">plotdf</span><span class="op">[</span><span class="st">"Effect"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">plotdf</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">plotdf</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">Effect</span>, <span class="va">mean</span>, ymin <span class="op">=</span> <span class="va">lower</span>, ymax <span class="op">=</span> <span class="va">upper</span><span class="op">)</span><span class="op">)</span>  <span class="op">+</span> </span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span>position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html" class="external-link">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span><span class="op">)</span>  <span class="op">+</span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="BKMRCMA_QuickStart_files/figure-html/unnamed-chunk-6-1.png" width="50%"></p>
+<p><img src="BKMRCMA_QuickStart_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="50%"></p>
 </div>
 <div class="section level2">
 <h2 id="estimate-cde-for-bkmr">Estimate CDE for BKMR<a class="anchor" aria-label="anchor" href="#estimate-cde-for-bkmr"></a>
@@ -301,7 +300,7 @@ effect modifier at testing at its 10th percentile:</p>
 <span><span class="va">plotdf</span><span class="op">[</span><span class="st">"Effect"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">plotdf</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">plotdf</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">Effect</span>, <span class="va">mean</span>, ymin <span class="op">=</span> <span class="va">lower</span>, ymax <span class="op">=</span> <span class="va">upper</span> <span class="op">)</span><span class="op">)</span>  <span class="op">+</span> </span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span>position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html" class="external-link">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="op">+</span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="BKMRCMA_QuickStart_files/figure-html/unnamed-chunk-8-1.png" width="50%"></p>
+<p><img src="BKMRCMA_QuickStart_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="50%"></p>
 </div>
 <div class="section level2">
 <h2 id="estimate-ndenie-for-bkmr">Estimate NDE/NIE for BKMR<a class="anchor" aria-label="anchor" href="#estimate-ndenie-for-bkmr"></a>
@@ -321,28 +320,28 @@ complex BKMR fits, longer <code>sel</code> vectors and larger.</p>
 NIE</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mediationeffects.ey10</span><span class="op">$</span><span class="va">est</span></span>
-<span><span class="co">#&gt;               mean     median       lower     upper         sd</span></span>
-<span><span class="co">#&gt; TE      0.43344519  0.4373605  0.28608048 0.5719413 0.07642777</span></span>
-<span><span class="co">#&gt; NDE     0.46376164  0.4662025 -0.02268424 0.9612434 0.24502403</span></span>
-<span><span class="co">#&gt; NIE    -0.03031645 -0.0360115 -0.54497247 0.4376174 0.24559061</span></span>
-<span><span class="co">#&gt; CDE10%  0.31886211  0.3202047  0.12609272 0.5173728 0.09825198</span></span>
-<span><span class="co">#&gt; CDE50%  0.34154761  0.3432965  0.15536080 0.5271944 0.09374263</span></span>
-<span><span class="co">#&gt; CDE75%  0.35179029  0.3559092  0.14178624 0.5365690 0.09660131</span></span>
-<span><span class="va">mediationeffects.ey90</span><span class="op">$</span><span class="va">est</span></span>
 <span><span class="co">#&gt;              mean     median      lower     upper         sd</span></span>
-<span><span class="co">#&gt; TE     1.33206315 1.33310908  1.1860711 1.4739473 0.07412271</span></span>
-<span><span class="co">#&gt; NDE    1.30327228 1.29575422  0.7502507 1.8822087 0.26921873</span></span>
-<span><span class="co">#&gt; NIE    0.02879087 0.02299106 -0.5259615 0.5433754 0.26874946</span></span>
-<span><span class="co">#&gt; CDE10% 1.21024791 1.21009273  1.0026922 1.4179148 0.10804486</span></span>
-<span><span class="co">#&gt; CDE50% 1.23179114 1.23258318  1.0495918 1.4110840 0.09297286</span></span>
-<span><span class="co">#&gt; CDE75% 1.23695452 1.23410534  1.0502652 1.4193225 0.09199348</span></span></code></pre></div>
+<span><span class="co">#&gt; TE     0.43344519 0.43736052  0.2860805 0.5719413 0.07642777</span></span>
+<span><span class="co">#&gt; NDE    0.35572643 0.35948003 -0.1056689 0.8473287 0.25237522</span></span>
+<span><span class="co">#&gt; NIE    0.07771876 0.07569863 -0.4560468 0.5599241 0.25234714</span></span>
+<span><span class="co">#&gt; CDE10% 0.31886211 0.32020470  0.1260927 0.5173728 0.09825198</span></span>
+<span><span class="co">#&gt; CDE50% 0.34154761 0.34329649  0.1553608 0.5271944 0.09374263</span></span>
+<span><span class="co">#&gt; CDE75% 0.35179029 0.35590925  0.1417862 0.5365690 0.09660131</span></span>
+<span><span class="va">mediationeffects.ey90</span><span class="op">$</span><span class="va">est</span></span>
+<span><span class="co">#&gt;             mean    median      lower     upper         sd</span></span>
+<span><span class="co">#&gt; TE     1.3320632 1.3331091  1.1860711 1.4739473 0.07412271</span></span>
+<span><span class="co">#&gt; NDE    1.1880203 1.1815433  0.6286049 1.7685515 0.27865522</span></span>
+<span><span class="co">#&gt; NIE    0.1440429 0.1443182 -0.4245833 0.6639143 0.27747489</span></span>
+<span><span class="co">#&gt; CDE10% 1.2102479 1.2100927  1.0026922 1.4179148 0.10804486</span></span>
+<span><span class="co">#&gt; CDE50% 1.2317911 1.2325832  1.0495918 1.4110840 0.09297286</span></span>
+<span><span class="co">#&gt; CDE75% 1.2369545 1.2341053  1.0502652 1.4193225 0.09199348</span></span></code></pre></div>
 <p>Plotting</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plotdf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">mediationeffects.ey10</span><span class="op">$</span><span class="va">est</span><span class="op">)</span></span>
 <span><span class="va">plotdf</span><span class="op">[</span><span class="st">"Effect"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">plotdf</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">plotdf</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">Effect</span>, <span class="va">mean</span>, ymin <span class="op">=</span> <span class="va">lower</span>, ymax <span class="op">=</span> <span class="va">upper</span> <span class="op">)</span><span class="op">)</span>  <span class="op">+</span> </span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span>position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html" class="external-link">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="BKMRCMA_QuickStart_files/figure-html/unnamed-chunk-10-1.png" width="50%"></p>
+<p><img src="BKMRCMA_QuickStart_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="50%"></p>
 </div>
 <div class="section level2">
 <h2 id="summary-statistics-of-the-predictor-response-function">Summary statistics of the predictor-response function<a class="anchor" aria-label="anchor" href="#summary-statistics-of-the-predictor-response-function"></a>
@@ -370,7 +369,7 @@ NIE</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rpkgs.datanovia.com/ggpubr/reference/ggarrange.html" class="external-link">ggarrange</a></span><span class="op">(</span><span class="va">p_riskSummary10</span>, <span class="va">p_riskSummary90</span>, ncol<span class="op">=</span><span class="fl">2</span>, nrow <span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="BKMRCMA_QuickStart_files/figure-html/TERisk-1.png" width="70%"></p>
+<p><img src="BKMRCMA_QuickStart_files/figure-html/TERisk-1.png" class="r-plt" alt="" width="70%"></p>
 </div>
 <div class="section level3">
 <h3 id="risk-summary-for-controlled-direct-effect">Risk Summary For Controlled Direct Effect<a class="anchor" aria-label="anchor" href="#risk-summary-for-controlled-direct-effect"></a>
@@ -386,7 +385,7 @@ NIE</p>
 <span><span class="va">plot_CDErisk90</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">CDEriskSummary90</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">quantile</span>, <span class="va">est</span>, ymin <span class="op">=</span> <span class="va">est</span> <span class="op">-</span> <span class="fl">1.96</span><span class="op">*</span><span class="va">sd</span>,  ymax <span class="op">=</span> <span class="va">est</span> <span class="op">+</span> <span class="fl">1.96</span><span class="op">*</span><span class="va">sd</span>, col <span class="op">=</span> <span class="va">m</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.5</span>, position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html" class="external-link">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rpkgs.datanovia.com/ggpubr/reference/ggarrange.html" class="external-link">ggarrange</a></span><span class="op">(</span><span class="va">plot_CDErisk10</span>, <span class="va">plot_CDErisk90</span>, ncol<span class="op">=</span><span class="fl">2</span>, nrow <span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="BKMRCMA_QuickStart_files/figure-html/CDERisk-1.png" width="80%"></p>
+<p><img src="BKMRCMA_QuickStart_files/figure-html/CDERisk-1.png" class="r-plt" alt="" width="80%"></p>
 </div>
 </div>
 <div class="section level2">
@@ -405,7 +404,7 @@ NIE</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span>
 <span> </span>
 <span><span class="va">plot_singvar10</span></span></code></pre></div>
-<p><img src="BKMRCMA_QuickStart_files/figure-html/TEsingvar-1.png" width="80%"></p>
+<p><img src="BKMRCMA_QuickStart_files/figure-html/TEsingvar-1.png" class="r-plt" alt="" width="80%"></p>
 </div>
 <div class="section level3">
 <h3 id="controlled-direct-effect">Controlled Direct Effect<a class="anchor" aria-label="anchor" href="#controlled-direct-effect"></a>
@@ -421,7 +420,7 @@ NIE</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> </span>
 <span></span>
 <span><span class="va">plotCDE10</span></span></code></pre></div>
-<p><img src="BKMRCMA_QuickStart_files/figure-html/CDERisksingvar10-1.png" width="80%"></p>
+<p><img src="BKMRCMA_QuickStart_files/figure-html/CDERisksingvar10-1.png" class="r-plt" alt="" width="80%"></p>
 </div>
 </div>
   </div>
@@ -441,7 +440,7 @@ NIE</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer>
