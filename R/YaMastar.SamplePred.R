@@ -20,7 +20,7 @@ YaMastar.SamplePred <- function(a, astar, e.m=NULL, e.y, fit.m, fit.y, X.predict
   start.time <- proc.time()
 
   set.seed(seed)
-  z.m <- c(a, e.m)
+  z.m <- c(astar, e.m)
   EM.samp <- bkmr::SamplePred(fit.m, Znew = z.m, Xnew = X.predict.M, sel=sel)
   Mastar     <- as.vector(EM.samp)
 
